@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Medicine Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        label {
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-top: 5px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 25px;
+            width: 100%;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #43a047;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #0275d8;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 th:text="${detailProduit.id == null ? 'New Detail' : 'Edit Detail'}"></h1>
+
+    <form th:action="@{/details/save}" th:object="${detailProduit}" method="post">
+
+        <input type="hidden" th:field="*{id}" />
+
+        <label>Medicine:</label>
+        <select name="medicamentId">
+            <option th:each="m : ${medicaments}"
+                    th:value="${m.id}"
+                    th:text="${m.nom}"
+                    th:selected="${m.id == medicament?.id}">
+            </option>
+        </select>
+
+        <label>Manufacturer:</label>
+        <input type="text" th:field="*{fabric}" />
+
+        <label>Country of Origin:</label>
+        <input type="text" th:field="*{paysOrigine}" />
+
+        <label>Composition:</label>
+        <input type="text" th:field="*{composition}" />
+
+        <label>Dosage:</label>
+        <input type="text" th:field="*{dosage}" />
+
+        <label>Indications:</label>
+        <input type="text" th:field="*{indications}" />
+
+        <button type="submit">Save</button>
+    </form>
+
+    <p><a href="/medicaments">Back to Medicine List</a></p>
+</div>
+
+</body>
+</html>

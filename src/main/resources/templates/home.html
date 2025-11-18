@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <title>Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        .actions a {
+            display: inline-block;
+            margin: 10px;
+            padding: 12px 20px;
+            background: #0275d8;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+        .actions a:hover {
+            background: #025aa5;
+        }
+        a.logout {
+            display: inline-block;
+            margin-top: 20px;
+            color: #d9534f;
+            text-decoration: none;
+        }
+        a.logout:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h1>Welcome</h1>
+
+    <p th:text="'User: ' + ${username}"></p>
+    <p>Roles:</p>
+    <ul>
+        <li th:each="r : ${roles}" th:text="${r.authority}"></li>
+    </ul>
+
+    <div class="actions">
+        <a href="/medicaments">Medicines</a>
+        <a href="/categories" sec:authorize="hasAnyRole('ADMIN','PHARMACIEN')">Categories</a>
+        <a href="/fournisseurs" sec:authorize="hasAnyRole('ADMIN','PHARMACIEN')">Suppliers</a>
+        <a href="/admin/users" sec:authorize="hasRole('ADMIN')">User Management</a>
+    </div>
+
+    <a href="/logout" class="logout">Logout</a>
+</div>
+
+</body>
+</html>

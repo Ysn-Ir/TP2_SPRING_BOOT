@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Suppliers</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .top-links {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        a.button {
+            background: #0275d8;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-right: 10px;
+        }
+        a.button:hover {
+            background: #025aa5;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #f7f7f7;
+        }
+        tr:hover {
+            background: #f1f1f1;
+        }
+        form {
+            display: inline-block;
+        }
+        button {
+            background: #d9534f;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #c9302c;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Supplier List</h1>
+
+<div class="top-links">
+    <a href="/home" class="button">Home</a>
+    <a href="/fournisseurs/add" class="button" sec:authorize="hasRole('ADMIN')">+ Add Supplier</a>
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th sec:authorize="hasRole('ADMIN')">Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="f : ${fournisseurs}">
+        <td th:text="${f.id}"></td>
+        <td th:text="${f.nom}"></td>
+        <td th:text="${f.description}"></td>
+        <td sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{/fournisseurs/edit/{id}(id=${f.id})}" class="button" style="background:#5cb85c;">Edit</a>
+            <form th:action="@{/fournisseurs/{id}(id=${f.id})}" method="post">
+                <input type="hidden" name="_method" value="DELETE">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-top: 5px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #43a047;
+        }
+        .readonly p {
+            margin: 10px 0;
+        }
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #0275d8;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Product Details: <span th:text="${medicament.nom}"></span></h1>
+
+    <!-- Editable form for ADMIN or PHARMACIEN -->
+    <form th:action="@{/details/save}" method="post" sec:authorize="hasAnyRole('ADMIN','PHARMACIEN')">
+        <input type="hidden" name="medicamentId" th:value="${medicament.id}" />
+
+        <label>Manufacturer:</label>
+        <input type="text" name="fabricant" th:value="${detailProduit.fabricant}" required />
+
+        <label>Country of Origin:</label>
+        <input type="text" name="paysOrigine" th:value="${detailProduit.paysOrigine}" />
+
+        <label>Composition:</label>
+        <input type="text" name="composition" th:value="${detailProduit.composition}" />
+
+        <label>Dosage:</label>
+        <input type="text" name="dosage" th:value="${detailProduit.dosage}" />
+
+        <label>Indications:</label>
+        <input type="text" name="indications" th:value="${detailProduit.indications}" />
+
+        <button type="submit">Edit</button>
+    </form>
+
+    <!-- Read-only version for all other users -->
+    <div class="readonly" sec:authorize="!hasAnyRole('ADMIN','PHARMACIEN')">
+        <p><strong>Manufacturer:</strong> <span th:text="${detailProduit.fabricant}">N/A</span></p>
+        <p><strong>Country of Origin:</strong> <span th:text="${detailProduit.paysOrigine}">N/A</span></p>
+        <p><strong>Composition:</strong> <span th:text="${detailProduit.composition}">N/A</span></p>
+        <p><strong>Dosage:</strong> <span th:text="${detailProduit.dosage}">N/A</span></p>
+        <p><strong>Indications:</strong> <span th:text="${detailProduit.indications}">N/A</span></p>
+    </div>
+
+    <p><a th:href="@{/medicaments}">Back to Product List</a></p>
+    <p><a th:href="@{/home}">Home</a></p>
+</div>
+
+</body>
+</html>
